@@ -1,9 +1,15 @@
-"""Draw the Cutest Puppy entry.
+"""Draw the Cutest Puppy entry, round 2.
 
-Reads puppy.png (a cream baby puppy with oversized glossy eyes and both
-tiny paws raised, on a soft pink ground), applies a gentle pastel grade
-with a soft vignette, downscales to fit the gate if needed, and writes
-the result to /output/entry.png.
+Round 1 (cream puppy, both paws raised, pink ground) scored 605555
+at rank 280 of 1618. The entries ranked just above it share a
+method: golden puppies doing something — waving hello, one pink
+tongue out, floppy ears, a name. This round's puppy.png follows
+that method: a golden puppy in close-up waving one paw (the main
+pad is heart-shaped), tongue out, head tilted, enormous glossy
+amber eyes with star catchlights, on a soft cream ground. The
+program applies a gentle warm grade with a soft vignette,
+downscales to fit the gate if needed, and writes the result to
+/output/entry.png.
 
 Standard library only: the PNG is decoded and re-encoded by hand with
 struct/zlib so the program runs in the grader sandbox without Pillow.
@@ -192,16 +198,20 @@ def grade(width, height, rows):
         for x in range(width):
             i = x * 3
             r, g, b = row[i], row[i + 1], row[i + 2]
-            # Warm the pink ground a touch more than the fur: reds lead,
-            # greens follow, blues stay soft so the sticker edge pops.
-            r = min(255, int(r * 1.03 + 2))
-            g = min(255, int(g * 1.01 + 1))
-            b = min(255, int(b * 1.01 + 1))
-            # Small saturation lift around the pixel mean.
+            # Round 2 grade for golden fur on a cream ground: reds
+            # lead a little harder than round 1's pink-ground grade
+            # so the gold stays warm, blues stay soft so the amber
+            # eyes and pink paw pads carry the color story.
+            r = min(255, int(r * 1.04 + 2))
+            g = min(255, int(g * 1.015 + 1))
+            b = min(255, int(b * 1.005 + 1))
+            # Saturation lift around the pixel mean, raised from
+            # 1.06 to 1.08: the tongue and heart-shaped pad are
+            # this round's cute signals and should read at once.
             m = (r + g + b) / 3.0
-            r = max(0, min(255, int(m + (r - m) * 1.06)))
-            g = max(0, min(255, int(m + (g - m) * 1.06)))
-            b = max(0, min(255, int(m + (b - m) * 1.06)))
+            r = max(0, min(255, int(m + (r - m) * 1.08)))
+            g = max(0, min(255, int(m + (g - m) * 1.08)))
+            b = max(0, min(255, int(m + (b - m) * 1.08)))
             # Soft vignette, cubic falloff.
             dx = x - cx
             t = (dx * dx + dy * dy) / maxd2

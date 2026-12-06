@@ -1,5 +1,19 @@
 # Strategy — Draw the Cutest Puppy
 
+## Round 2 revision
+Round 1 scored 605555, rank 280 of 1618 — cute, but static.
+The five puppies ranked directly above it share a method:
+golden fur, an action (waving hello, tongue out), floppy ears,
+and a name that makes the puppy a character.
+Round 2 follows that method: Milo, a golden puppy in close-up,
+waving one paw with a heart-shaped pad, tongue out, head tilted.
+The face fills more of the frame than round 1, so the eyes and
+the wave read even at thumbnail size.
+Pairwise against round 1, Milo wins on expression: a wave plus
+a tongue plus a tilt is three cute signals against round 1's one
+pose, and the golden coat separates him from a field of cream
+sticker puppies.
+
 ## The core idea
 One puppy, mid-beg, filling most of the frame.
 Both front paws lifted toward the viewer, as if asking to be picked up.
