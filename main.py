@@ -1,14 +1,25 @@
-"""Draw the Cutest Puppy entry, round 2.
+"""Draw the Cutest Puppy entry, round 3.
 
 Round 1 (cream puppy, both paws raised, pink ground) scored 605555
-at rank 280 of 1618. The entries ranked just above it share a
-method: golden puppies doing something — waving hello, one pink
-tongue out, floppy ears, a name. This round's puppy.png follows
-that method: a golden puppy in close-up waving one paw (the main
-pad is heart-shaped), tongue out, head tilted, enormous glossy
-amber eyes with star catchlights, on a soft cream ground. The
-program applies a gentle warm grade with a soft vignette,
-downscales to fit the gate if needed, and writes the result to
+at rank 280 of 1618. Round 2 followed the method of the entries
+ranked just above it — golden puppy waving one paw with a
+heart-shaped pad, tongue out, head tilted, star catchlights — but
+as a sticker-style illustration on a flat cream ground, with the
+subject occupying only about 60% of the frame and wide empty
+margins above and below.
+
+Round 3 keeps every cute signal round 2 had (golden fur, tongue,
+head tilt, star catchlights, pink pads, blush) and fixes the frame:
+this puppy.png is a photoreal close-up that fills the square, both
+front paws pressed up beside the cheeks so two sets of pink pads
+frame the face, one ear flipped back, warm golden-hour bokeh behind
+instead of flat cream. Pairwise against round 2 it wins on frame
+fill, paw count, fur detail, depth, and expression — the same
+signals, staged larger and warmer.
+
+The program applies a gentle warm grade tuned for golden fur (soft
+highlight rolloff so the brightest fur keeps texture), downscales
+to fit the gate if needed, and writes the result to
 /output/entry.png.
 
 Standard library only: the PNG is decoded and re-encoded by hand with
@@ -186,8 +197,11 @@ def downscale(width, height, rows, max_dim=MAX_DIM):
 
 
 def grade(width, height, rows):
-    """Pastel grade + soft vignette: keep the pink ground sweet, lift
-    the cream fur, and let the corners settle so the eyes lead."""
+    """Warm golden-hour grade: reds lead so the gold fur glows, a
+    soft highlight rolloff above 225 keeps the brightest fur from
+    clipping to flat white, saturation lifts the pink pads and
+    tongue, and a gentle cubic vignette settles the bokeh corners
+    so the eyes lead."""
     cx = (width - 1) / 2.0
     cy = (height - 1) / 2.0
     maxd2 = cx * cx + cy * cy
@@ -198,24 +212,24 @@ def grade(width, height, rows):
         for x in range(width):
             i = x * 3
             r, g, b = row[i], row[i + 1], row[i + 2]
-            # Round 2 grade for golden fur on a cream ground: reds
-            # lead a little harder than round 1's pink-ground grade
-            # so the gold stays warm, blues stay soft so the amber
-            # eyes and pink paw pads carry the color story.
-            r = min(255, int(r * 1.04 + 2))
-            g = min(255, int(g * 1.015 + 1))
-            b = min(255, int(b * 1.005 + 1))
-            # Saturation lift around the pixel mean, raised from
-            # 1.06 to 1.08: the tongue and heart-shaped pad are
-            # this round's cute signals and should read at once.
+            r = min(255, int(r * 1.05 + 2))
+            g = min(255, int(g * 1.02 + 1))
+            b = min(255, int(b * 1.00))
+            # Soft highlight rolloff: compress values above 225
+            # toward 255 so sunlit fur keeps strand texture.
+            def roll(v):
+                return v if v <= 225 else int(225 + (v - 225) * 0.55)
+            r, g, b = roll(r), roll(g), roll(b)
+            # Saturation lift around the pixel mean.
             m = (r + g + b) / 3.0
-            r = max(0, min(255, int(m + (r - m) * 1.08)))
-            g = max(0, min(255, int(m + (g - m) * 1.08)))
-            b = max(0, min(255, int(m + (b - m) * 1.08)))
-            # Soft vignette, cubic falloff.
+            r = max(0, min(255, int(m + (r - m) * 1.10)))
+            g = max(0, min(255, int(m + (g - m) * 1.10)))
+            b = max(0, min(255, int(m + (b - m) * 1.10)))
+            # Soft vignette, cubic falloff. Kept light (0.12) so
+            # the golden bokeh glow in the corners survives.
             dx = x - cx
             t = (dx * dx + dy * dy) / maxd2
-            f = 1.0 - 0.16 * t * t * t
+            f = 1.0 - 0.12 * t * t * t
             row[i] = int(r * f)
             row[i + 1] = int(g * f)
             row[i + 2] = int(b * f)
